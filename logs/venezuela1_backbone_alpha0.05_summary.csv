@@ -1,0 +1,11 @@
+variant,layer,input_edges,skeleton_edges,current_edges,current_kept,one_endpoint,undecidable
+A,co-retweet,140696,8246,27061,2989,172,50
+A,co-reply,3167,108,193,19,216,65
+A,co-url-domain,1561968,280,6128,131,0,0
+A,co-mention,154585,11651,27448,3816,212,49
+A,co-hashtag,378843,16586,3483,2755,157,43
+B,co-retweet,54531,1392,27061,1378,325,39
+B,co-reply,389,58,193,45,93,58
+B,co-url-domain,12236,118,6128,61,518,118
+B,co-mention,54624,1789,27448,1786,369,46
+B,co-hashtag,6959,61,3483,4,71,44

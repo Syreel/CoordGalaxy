@@ -1,8 +1,12 @@
 from typing import Any
 
+from .china2_preprocessing import China2Preprocessing
 from .cuba1_preprocessing import Cuba1Preprocessing
 from .ecuador_preprocessing import EcuadorPreprocessing
+from .iran1_preprocessing import Iran1Preprocessing
+from .iran2_preprocessing import Iran2Preprocessing
 from .iran5_preprocessing import Iran5Preprocessing
+from .iran6_preprocessing import Iran6Preprocessing
 from .mh_preprocessing import MhPreprocessing
 from .moltbook_preprocessing import MoltbookPreprocessing
 from .russia1_preprocessing import Russia1Preprocessing
@@ -15,9 +19,13 @@ from .base_preprocessing import DatasetPreprocessing
 
 
 DATASET_PREPROCESSORS = {
+    "china2": China2Preprocessing,
     "cuba1": Cuba1Preprocessing,
     "ecuador": EcuadorPreprocessing,
+    "iran1": Iran1Preprocessing,
+    "iran2": Iran2Preprocessing,
     "iran5": Iran5Preprocessing,
+    "iran6": Iran6Preprocessing,
     "mh": MhPreprocessing,
     "moltbook": MoltbookPreprocessing,
     "russia1": Russia1Preprocessing,

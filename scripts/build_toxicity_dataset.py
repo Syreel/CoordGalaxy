@@ -65,6 +65,14 @@ def main() -> None:
     parser.add_argument("--language-column", default="post_language", help="Language column in the raw CSV (default: post_language).")
     parser.add_argument("--text-column", default="post_text", help="Text column in the raw CSV (default: post_text).")
     parser.add_argument("--out", default=None, help="Output CSV path (default: data/<dataset>/temp_data/toxicity_dataset_<algorithm>.csv).")
+    parser.add_argument("--keep-all", action="store_true",
+                        help="Keep posts whose author has no community, with community left "
+                             "empty, instead of dropping them. Only accounts that survive every "
+                             "filter up to the network get a community, and control accounts -- "
+                             "being less active -- survive far less often: on iran1 the control "
+                             "side goes from 199,853 posts to 25,803 (2.3% of the file). Use this "
+                             "for coordinated-versus-control at dataset level; posts without a "
+                             "community cannot take part in between-community comparisons.")
     args = parser.parse_args()
 
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
@@ -73,8 +81,11 @@ def main() -> None:
 
     base_csv = args.base_csv or os.path.join(data_root, args.dataset, "temp_data", "normalized_tweets.csv")
     raw_csv = args.raw_csv or os.path.join(data_root, args.dataset, "original", f"{args.dataset}.csv")
+    # --keep-all writes to its own file: the two versions answer different questions, and
+    # overwriting one with the other would silently change what downstream scripts read.
+    suffix = "_full" if args.keep_all else ""
     out_csv = args.out or os.path.join(
-        data_root, args.dataset, "temp_data", f"toxicity_dataset_{args.algorithm}.csv"
+        data_root, args.dataset, "temp_data", f"toxicity_dataset_{args.algorithm}{suffix}.csv"
     )
 
     com_df_path = find_com_df(results_root, args.dataset, args.algorithm, args.co_action, args.network_dir)
@@ -84,9 +95,15 @@ def main() -> None:
     df["community"] = df["userId"].map(user_community)
 
     n_total = len(df)
-    df = df[df["community"].notna()].copy()
+    n_with_community = int(df["community"].notna().sum())
     print(f"Community source: {com_df_path}")
-    print(f"Rows with a community: {len(df)} / {n_total} ({len(df) / n_total:.1%}) -- rest dropped.")
+    if args.keep_all:
+        df = df.copy()
+        print(f"Rows with a community: {n_with_community} / {n_total} "
+              f"({n_with_community / n_total:.1%}) -- the rest are kept, with community empty.")
+    else:
+        df = df[df["community"].notna()].copy()
+        print(f"Rows with a community: {len(df)} / {n_total} ({len(df) / n_total:.1%}) -- rest dropped.")
 
     raw_text_language = load_raw_text_and_language(raw_csv, args.raw_id_column, args.language_column, args.text_column)
     df = df.join(raw_text_language, on="id")

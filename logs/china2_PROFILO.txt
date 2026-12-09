@@ -1,0 +1,30 @@
+=== china2 | glouvain_omega_0.1_gamma_1 ===
+
+  IL CORPUS
+    post    coordinati      1,708,078 | controllo      1,705,976
+    account coordinati            191 | controllo         35,806
+
+  LA RETE
+    account nella rete: 5,712 | di cui coordinati: 129
+
+  LE COMMUNITY DEI COORDINATI (36 distinte)
+    con >=10 account: 3 | con >=30: 1
+
+    cid         account    % acc         post   % post   lingue dominanti
+    684              15    11.6%      809,122    49.1%   ar 76%  und 7%  en 6%
+    824              11     8.5%      245,663    14.9%   en 99%  und 0%  zh 0%
+    1162             36    27.9%      178,675    10.8%   zh 55%  en 26%  und 5%
+    840               4     3.1%      134,756     8.2%   pt 80%  und 5%  en 5%
+    381               1     0.8%       36,217     2.2%   pt 93%  es 2%  und 1%
+    115               3     2.3%       34,873     2.1%   en 97%  und 1%  de 0%
+    194               1     0.8%       29,421     1.8%   zh 82%  en 14%  ja 2%
+    107               2     1.6%       26,932     1.6%   pt 78%  en 15%  und 2%
+
+  VERDETTO
+    concentrazione: 49.1% dei post e 27.9% degli account nella community piu' grande
+    -> AL LIMITE: sopra ecuador (28,1%) e venezuela1 (23,7%), sotto i bocciati.
+    -> BOCCIATO sulla lingua: 2 community su 3 sono
+       monolingue al 66%+, e in lingue diverse (ar, en).
+       Ogni differenza fra community sarebbe indistinguibile da una fra lingue
+       -- e fra strumenti, che per lingua sono diversi. E' il caso di iran6.
+    analizzabile senza risorse nuove: 81.8% dei post coordinati (en, es, ar)
